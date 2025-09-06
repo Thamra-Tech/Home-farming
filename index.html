@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thamra Tech - أهمية الزراعة المنزلية ودورها العملي للمهندس الزراعي في الحقل</title>
+    
+    <!-- مكتبات خارجية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-light: #60ad5e;
+            --primary-dark: #005005;
+            --secondary-color: #8bc34a;
+            --accent-color: #ff9800;
+            --text-color: #333;
+            --light-bg: #f5f9f5;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+        
+        /* الخلفية ثلاثية الأبعاد */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 15px;
+            color: var(--white);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 4s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.2; }
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo i {
+            font-size: 48px;
+            color: var(--secondary-color);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* قائمة التنقل */
+        nav {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            background: var(--white);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-tab:hover {
+            background: var(--primary-light);
+            color: var(--white);
+        }
+        
+        .nav-tab.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* بطاقة المحتوى */
+        .content-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* صفحة المحتوى */
+        .content-page {
+            display: none;
+        }
+        
+        .content-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* تصميم المحتوى */
+        .chapter {
+            margin-bottom: 40px;
+        }
+        
+        .chapter-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .subsection {
+            margin-bottom: 20px;
+            padding-right: 20px;
+        }
+        
+        .subsection-title {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            background: rgba(139, 195, 74, 0.2);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .practical-value {
+            background: var(--light-bg);
+            border-right: 4px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+        
+        .practical-value-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* الجداول */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .custom-table th, .custom-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .custom-table th {
+            background: var(--primary-color);
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .custom-table tr:nth-child(even) {
+            background: rgba(245, 249, 245, 0.5);
+        }
+        
+        /* القوائم */
+        .custom-list {
+            list-style-type: none;
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        .custom-list li {
+            position: relative;
+            padding: 8px 0 8px 25px;
+            margin-bottom: 8px;
+        }
+        
+        .custom-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -30px;
+            color: var(--secondary-color);
+        }
+        
+        .numbered-list {
+            counter-reset: item;
+            list-style-type: none;
+            padding-right: 20px;
+            margin: 15px 0;
+        }
+        
+        .numbered-list li {
+            position: relative;
+            padding: 8px 0 8px 40px;
+            margin-bottom: 8px;
+            counter-increment: item;
+        }
+        
+        .numbered-list li::before {
+            content: counter(item);
+            position: absolute;
+            right: -40px;
+            width: 30px;
+            height: 30px;
+            background: var(--secondary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* البطاقات التفاعلية */
+        .interactive-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .interactive-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-content {
+            color: var(--text-color);
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* الأكورديون */
+        .accordion {
+            margin-bottom: 20px;
+        }
+        
+        .accordion-item {
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 15px 20px;
+            background: var(--primary-color);
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .accordion-header:hover {
+            background: var(--primary-dark);
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+        }
+        
+        .accordion-body {
+            padding: 20px;
+        }
+        
+        /* الإحصائيات التفاعلية */
+        .stats-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* الرسم البياني */
+        .chart-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin: 20px 0;
+            height: 400px;
+        }
+        
+        /* زر البدء */
+        .start-btn {
+            display: block;
+            width: 250px;
+            margin: 40px auto;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: var(--white);
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+            text-align: center;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+        
+        /* صفحة الاختبار */
+        .quiz-container {
+            display: none;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .question-container {
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--light-bg);
+            border-radius: 10px;
+            border-right: 5px solid var(--primary-color);
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option {
+            padding: 15px 20px;
+            background: var(--white);
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(46, 125, 50, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background: rgba(46, 125, 50, 0.1);
+        }
+        
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .nav-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .submit-btn {
+            background: var(--accent-color);
+            margin: 30px auto;
+            display: block;
+        }
+        
+        .submit-btn:hover {
+            background: #e68900;
+        }
+        
+        /* صفحة النتائج */
+        .results-container {
+            display: none;
+            text-align: center;
+        }
+        
+        .results-header {
+            margin-bottom: 30px;
+        }
+        
+        .results-title {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .score.pass {
+            color: var(--primary-color);
+        }
+        
+        .score.fail {
+            color: #e53935;
+        }
+        
+        .results-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .result-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            min-width: 200px;
+        }
+        
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .result-value.correct {
+            color: var(--primary-color);
+        }
+        
+        .result-value.incorrect {
+            color: #e53935;
+        }
+        
+        .result-label {
+            color: #666;
+        }
+        
+        .review-container {
+            margin-top: 40px;
+            text-align: right;
+        }
+        
+        .review-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .review-item {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .review-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .review-options {
+            margin-bottom: 15px;
+        }
+        
+        .review-option {
+            padding: 8px 15px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+        }
+        
+        .review-option.user-answer {
+            background: rgba(229, 57, 53, 0.1);
+            border-right: 3px solid #e53935;
+        }
+        
+        .review-option.correct-answer {
+            background: rgba(46, 125, 50, 0.1);
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .review-explanation {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .restart-btn {
+            margin-top: 30px;
+            background: var(--primary-color);
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .quiz-header {
+                flex-direction: column;
+            }
+            
+            .progress-container {
+                width: 100%;
+            }
+            
+            .results-details {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .custom-table {
+                font-size: 0.9rem;
+            }
+            
+            .custom-table th, .custom-table td {
+                padding: 10px;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+        }
+        
+        /* تأثيرات الحركة */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        /* تأثيرات ثلاثية الأبعاد للبطاقات */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(5deg);
+        }
+        
+        /* زر التمرير للأعلى */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* الأيقونات المتحركة */
+        .animated-icon {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+                                .articles:hover{
+            color: #e0e0e0;
+        }
+        .articles a:hover{
+            color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية ثلاثية الأبعاد -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <div class="container">
+        <!-- رأس الصفحة -->
+        <header class="card-3d">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Thamra Tech</h1>
+            </div>
+            <p style="text-align: center !important;" class="subtitle">أهمية الزراعة المنزلية ودورها العملي للمهندس الزراعي في الحقل</p>
+            <p style="text-align: center !important; font-weight: bold;" class="subtitle">Made By Ahmed Tawheed</p>
+
+        </header>
+        
+        <!-- قائمة التنقل -->
+        <nav>
+            <div class="nav-tab active" onclick="showPage('home')">
+                <i class="fas fa-home"></i> الرئيسية
+            </div>
+            <div class="nav-tab" onclick="showPage('content')">
+                <i class="fas fa-book"></i> المحتوى العلمي
+            </div>
+            <div class="nav-tab" onclick="showPage('quiz')">
+                <i class="fas fa-question-circle"></i> الاختبار
+            </div>
+                        <div style="text-decoration: none; color: #005005; transition: 0.3s linear;" class="nav-tab articles">
+              <a style="text-decoration: none; color: #84ff00; transition: 0.3s linear;" href="https://ahmadtawheed.github.io/Library-of-agricultural-articles-thamra/"> <i class="fas fa-paperclip"></i> مقالات </a> 
+            </div>
+        </nav>
+        
+        <!-- الصفحة الرئيسية -->
+        <div id="home-page" class="content-page active">
+            <div class="content-card fade-in">
+                <h2>مرحباً بك في منصة Thamra Tech</h2>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    تُعد الزراعة المنزلية، وخاصة زراعة الأسطح والشرفات، أكثر من مجرد هواية؛ فهي تمثل مختبرًا مصغرًا للابتكار الزراعي المستدام. هذا التقرير يهدف إلى تحليل المعارف والتقنيات المستخدمة في هذه الممارسات الدقيقة، وتوضيح كيفية ترجمة المهندس الزراعي لهذه الخبرات إلى استراتيجيات فعّالة وقابلة للتطبيق على نطاق واسع في الزراعة الحقلية التقليدية.
+                </p>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    إن التحديات المتزايدة التي تواجه الزراعة الحقلية، مثل ندرة المياه وتدهور التربة وتغير المناخ، تتطلب حلولاً مبتكرة وفعالة. وتوفر الزراعة المنزلية منصة مثالية لاختبار هذه الحلول على نطاق صغير ومنخفض التكلفة قبل تطبيقها تجاريًا.
+                </p>
+                
+                <!-- الإحصائيات التفاعلية -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-tint"></i></div>
+                        <div class="stat-value">50%</div>
+                        <div class="stat-label">توفير في استهلاك المياه باستخدام تقنيات الزراعة المنزلية</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-home"></i></div>
+                        <div class="stat-value">30%</div>
+                        <div class="stat-label">تقليل في انبعاثات الكربون عبر تقليل نقل المنتجات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-seedling"></i></div>
+                        <div class="stat-value">70%</div>
+                        <div class="stat-label">زيادة كفاءة استخدام الأسمدة في الزراعة المنزلية</div>
+                    </div>
+                </div>
+                
+                <!-- الرسم البياني -->
+                <div class="chart-container">
+                    <canvas id="homeFarmingChart"></canvas>
+                </div>
+                
+                <div style="background: var(--light-bg); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;">ماذا نقدم في منصة Thamra Tech؟</h3>
+                    <ul class="custom-list">
+                        <li>أسس الزراعة الحديثة وتطبيقاتها في المنزل</li>
+                        <li>العمليات الزراعية المختلفة لخدمة النباتات وصيانتها</li>
+                        <li>طرق زراعة المحاصيل البقولية في مصر</li>
+                        <li>طرق زراعة محاصيل الخضر والفاكهة في مصر</li>
+                        <li>طرق زراعة النباتات الطبية والعطرية في مصر</li>
+                        <li>استشراف المستقبل والتوصيات العملية للمهندس الزراعي</li>
+                    </ul>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap;">
+                    <button class="start-btn" onclick="showPage('content')">
+                        <i class="fas fa-book-open"></i> استعراض المحتوى
+                    </button>
+                    <button class="start-btn" onclick="showPage('quiz')">
+                        <i class="fas fa-play"></i> بدء الاختبار
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة المحتوى العلمي -->
+        <div id="content-page" class="content-page">
+            <!-- مقدمة: من الزراعة المنزلية إلى حقول الإنتاج الواسعة -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-book-open"></i> مقدمة: من الزراعة المنزلية إلى حقول الإنتاج الواسعة
+                </h2>
+                
+                <p>
+                    تُعد الزراعة المنزلية، وخاصة زراعة الأسطح والشرفات، أكثر من مجرد هواية؛ فهي تمثل مختبرًا مصغرًا للابتكار الزراعي المستدام. هذا التقرير يهدف إلى تحليل المعارف والتقنيات المستخدمة في هذه الممارسات الدقيقة، وتوضيح كيفية ترجمة المهندس الزراعي لهذه الخبرات إلى استراتيجيات فعّالة وقابلة للتطبيق على نطاق واسع في الزراعة الحقلية التقليدية.
+                </p>
+                
+                <p>
+                    إن التحديات المتزايدة التي تواجه الزراعة الحقلية، مثل ندرة المياه وتدهور التربة وتغير المناخ، تتطلب حلولاً مبتكرة وفعالة. وتوفر الزراعة المنزلية منصة مثالية لاختبار هذه الحلول على نطاق صغير ومنخفض التكلفة قبل تطبيقها تجاريًا.
+                </p>
+                
+                <!-- أهمية الدور وفوائده للمهندس الزراعي -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-user-graduate"></i> أهمية الدور وفوائده للمهندس الزراعي
+                    </h3>
+                    
+                    <p>
+                        تكتسب الزراعة المنزلية أهمية متزايدة للمهندس الزراعي نظرًا لفوائدها المتعددة التي تتجاوز الجوانب الترفيهية. إنها توفر فرصة فريدة لاكتساب خبرة عملية في بيئة محكمة، مما يعزز قدرته على اتخاذ قرارات مدروسة في المزارع الكبيرة.
+                    </p>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>الزراعة المنزلية كمختبر مصغر</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        يمكن للمهندس الزراعي أن يستخدم حديقته المنزلية كبيئة تجريبية لاختبار أصناف نباتية جديدة، وتقييم تأثير المحاليل المغذية المختلفة، ومراقبة دورات حياة الآفات والأمراض بشكل دقيق. على سبيل المثال، بدلاً من المخاطرة بتغيير نظام الري بالكامل في مزرعة واسعة، يمكنه تجربة أنظمة الري بالتنقيط المصغرة أو خلطات البيئات التي تحتفظ بالماء في وعاء واحد لتقييم كفاءتها قبل التوسع في تطبيقها.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>التطبيق العملي لمبادئ الاستدامة</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تُعلّم الزراعة المنزلية المهندس كيفية إدارة الموارد بكفاءة عالية، وخاصة المياه والأسمدة. أنظمة الزراعة بدون تربة، على سبيل المثال، تُقلل من هدر المياه بشكل كبير وتُحسن من كفاءة استخدام الأسمدة، وهو ما يُترجم إلى تقليل الهدر البيئي والمالي على نطاق المزرعة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>تحسين الصحة النفسية والرفاهية</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تُظهر الأبحاث أن البستنة تُسهم في تخفيف التوتر وتحسين المزاج وتعزيز الشعور بالإنجاز. يمكن للمهندس الزراعي أن ينقل هذا المفهوم إلى الحقول من خلال تصميم بيئات عمل أكثر إيجابية للمزارعين، وتشجيع التواصل مع الطبيعة لزيادة الرضا الوظيفي والإنتاجية.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <div class="accordion-header" onclick="toggleAccordion(this)">
+                                <span>البصمة الكربونية والأمن الغذائي</span>
+                                <i class="fas fa-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>
+                                        تُسهم الزراعة المنزلية في تقليل البصمة الكربونية عن طريق تقليل الانبعاثات الناتجة عن نقل المنتجات الزراعية من المزرعة إلى المستهلك. يمكن للمهندس تطبيق هذا المبدأ على نطاق أوسع من خلال اعتماد سلاسل توريد محلية أقصر وتطوير تقنيات زراعية أكثر كفاءة في استهلاك الطاقة، مما يدعم مفهوم الأمن الغذائي المحلي.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> الخلاصة
+                        </div>
+                        <p>
+                            إن الزراعة المنزلية ليست بديلاً عن الزراعة الحقلية، بل هي مكمّل استراتيجي لها، حيث تزود المهندس الزراعي بأدوات ومنهجيات جديدة لمواجهة تحديات المستقبل.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الفصل الأول: أسس الزراعة الحديثة وتطبيقاتها -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-cogs"></i> الفصل الأول: أسس الزراعة الحديثة وتطبيقاتها
+                </h2>
+                
+                <!-- الزراعة المنزلية للأسطح والشرفات -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-home"></i> الزراعة المنزلية للأسطح والشرفات
+                    </h3>
+                    
+                    <p>
+                        تُعد زراعة الأسطح والشرفات من الأنشطة المتنامية التي تستغل المساحات غير التقليدية لإنتاج الغذاء والنباتات. هذه الممارسة ليست مجرد هواية، بل هي نهج استراتيجي للاستدامة الحضرية.
+                    </p>
+                    
+                    <!-- مميزات زراعة الشرفات والأسطح -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">مميزات زراعة الشرفات والأسطح</h4>
+                        
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>الفوائد البيئية</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تساهم هذه الزراعات في تحسين جودة الهواء في المدن من خلال امتصاص الملوثات مثل ثاني أكسيد النيتروجين والجسيمات العالقة. كما أنها تعمل على تبريد البيئة المحيطة من خلال عملية النتح والتبخر، مما يقلل من حرارة المباني ويخفض الحاجة لاستخدام أجهزة التكييف. بالإضافة إلى ذلك، تساعد هذه الأسطح الخضراء في امتصاص مياه الأمطار وتقليل الجريان السطحي، مما يحمي النظم البيئية المحلية.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>الفوائد الاقتصادية</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تتيح هذه الزراعات للأفراد الحصول على منتجات طازجة وصحية وعضوية خالية من المبيدات، مما يقلل من النفقات المالية على المدى الطويل. يمكن أيضًا بيع الفائض من المحاصيل لكسب دخل إضافي.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>الفوائد الاجتماعية والنفسية</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            توفر مساحات الأسطح والشرفات أماكن للراحة والاسترخاء، وتساهم في تقليل مستويات التوتر والقلق. كما أنها تعزز من الروابط الاجتماعية بين أفراد الأسرة والجيران عند مشاركة المحاصيل.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- عيوب زراعة الشرفات والأسطح -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">عيوب زراعة الشرفات والأسطح</h4>
+                        
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>التكلفة الأولية والصيانة</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تتطلب هذه المشاريع تكاليف تركيب عالية نسبيًا، خاصة إذا كانت هناك حاجة لتعزيز هيكل السطح لتحمل الوزن الإضافي للتربة والمياه. كما أن الصيانة الدورية ضرورية للحفاظ على صحة النباتات ووظيفة نظام السقف الأخضر.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>الاعتبارات الإنشائية والقيود</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            لا يمكن تركيب الأسطح الخضراء على جميع المباني دون تعزيز مكلف. يتغير وزن السقف الأخضر بشكل كبير بعد هطول الأمطار، حيث تحتفظ البيئة الزراعية بالماء، مما يزيد الضغط على الهيكل.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>محدودية اختيار النباتات</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            تقتصر النباتات التي يمكن زراعتها على تلك التي تتحمل الظروف القاسية في الأماكن المرتفعة وتلك ذات الجذور الضحلة.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- أسباب فشل زراعة الأسطح والشرفات -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">أسباب فشل زراعة الأسطح والشرفات</h4>
+                        
+                        <p>
+                            تتركز أسباب فشل الزراعة المنزلية في مشكلات يمكن أن يواجهها المزارع في الحقل الواسع أيضًا. إن فهم هذه المشكلات على نطاق صغير يساعد المهندس الزراعي على تجنبها على نطاق أكبر.
+                        </p>
+                        
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>مشاكل بيئية</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            يشمل ذلك اختيار نباتات غير مناسبة لظروف المناخ والإضاءة المتاحة. فالنباتات تحتاج إلى قدر معين من أشعة الشمس، وقد تفشل إذا كانت المساحة مظللة بشكل دائم.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>مشاكل في البيئة الزراعية والري</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            استخدام تربة ذات جودة سيئة، أو ضعف الصرف، أو الري الخاطئ (إفراط أو نقص) هي من أبرز أسباب فشل الزراعة المنزلية. يمكن أن يؤدي الإفراط في الري إلى تعفن الجذور، بينما يؤدي نقصه إلى جفاف النبات.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" onclick="toggleAccordion(this)">
+                                    <span>أخطاء في الممارسة الزراعية</span>
+                                    <i class="fas fa-chevron-down accordion-icon"></i>
+                                </div>
+                                <div class="accordion-content">
+                                    <div class="accordion-body">
+                                        <p>
+                                            الاكتظاظ النباتي يؤدي إلى تنافس شديد على الموارد وانتشار الأمراض، بينما الإفراط في التسميد يسبب حرق الجذور.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- مستلزمات الزراعة -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-leaf"></i> مستلزمات الزراعة
+                    </h3>
+                    
+                    <p>
+                        تعتمد الزراعة الحديثة بشكل متزايد على البيئات الزراعية البديلة (التربة البديلة). هذه المواد توفر دعمًا للنباتات في أنظمة الزراعة بدون تربة، مثل الزراعة المائية (الهيدروبونيك)، وتُستخدم أيضًا في خلطات لتعزيز خصائص التربة التقليدية.
+                    </p>
+                    
+                    <!-- البيئات التي تستخدم للزراعة -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">البيئات التي تستخدم للزراعة</h4>
+                        
+                        <p>
+                            المقصود بها ومواصفاتها: البيئات الزراعية البديلة هي أوساط نمو لا تعتمد على التربة التقليدية، بل تتكون من مواد عضوية أو غير عضوية تُوفر الدعم الميكانيكي والفيزيائي للنباتات. تتفاوت مواصفات هذه البيئات بناءً على المادة المستخدمة، وتشمل القدرة على الاحتفاظ بالماء، والتهوية، والمسامية، ومستوى الحموضة.
+                        </p>
+                        
+                        <!-- البيئات العضوية -->
+                        <div class="subsection">
+                            <h5 class="subsection-title">البيئات العضوية</h5>
+                            
+                            <p>
+                                هي مواد طبيعية مشتقة من الكائنات الحية المتحللة.
+                            </p>
+                            
+                            <div class="custom-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>البيئة الزراعية</th>
+                                            <th>المادة الأساسية</th>
+                                            <th>مميزاتها</th>
+                                            <th>الاستخدامات الشائعة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>بيتموس</td>
+                                            <td>مادة عضوية متحللة توجد في المناطق الرطبة</td>
+                                            <td>قدرة عالية على امتصاص الماء (حوالي 8 أضعاف وزنه)، وله مسامية عالية (95-98%)، ونسبة عالية من المادة العضوية (94-99%)</td>
+                                            <td>يُستخدم بمفرده أو في خلطات للزراعة</td>
+                                        </tr>
+                                        <tr>
+                                            <td>سرس الأرز</td>
+                                            <td>قشور حبوب الأرز</td>
+                                            <td>خفيف الوزن ويُحسن التهوية والصرف عند خلطه مع بيئات أخرى</td>
+                                            <td>يُضاف لخلطات التربة لتحسين خصائصها</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ألياف جوز الهند</td>
+                                            <td>قشور ثمار جوز الهند</td>
+                                            <td>بطيء التحلل، يمكن استخدامه لأكثر من عام، له قدرة جيدة على الاحتفاظ بالماء وتوفير تهوية مثالية</td>
+                                            <td>بديل للبيتموس، يُستخدم في أنظمة الزراعة بدون تربة</td>
+                                        </tr>
+                                        <tr>
+                                            <td>فتات القلب ونشارة الخشب</td>
+                                            <td>بقايا خشبية</td>
+                                            <td>يحسن جودة التربة بمرور الوقت، ويحافظ على رطوبتها، ويمنع نمو الحشائش</td>
+                                            <td>يُستخدم للخلط مع البيئات الأخرى أو كغطاء للتربة</td>
+                                        </tr>
+                                        <tr>
+                                            <td>أوراق النباتات المتحللة - الكمبوست والسماد العضوي</td>
+                                            <td>مادة عضوية غنية بالمواد الدبالية ناتجة عن تحلل المخلفات النباتية والحيوانية</td>
+                                            <td>يحسن خصوبة التربة وقدرتها على الاحتفاظ بالماء، ويزيد من نشاط الكائنات الدقيقة المفيدة، ويطلق العناصر الغذائية ببطء</td>
+                                            <td>يُستخدم لتحسين خصوبة التربة في الزراعات العضوية والتقليدية</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- البيئات غير العضوية -->
+                        <div class="subsection">
+                            <h5 class="subsection-title">البيئات غير العضوية</h5>
+                            
+                            <p>
+                                هي مواد خاملة أو معدنية لا تتحلل.
+                            </p>
+                            
+                            <div class="custom-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>البيئة الزراعية</th>
+                                            <th>المادة الأساسية</th>
+                                            <th>مميزاتها</th>
+                                            <th>عيوبها</th>
+                                            <th>الاستخدامات الشائعة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>رمل</td>
+                                            <td>رمل السيليكا المغسول</td>
+                                            <td>يحسن الصرف والتهوية في التربة الطينية الثقيلة، ومناسب لإنبات البذور</td>
+                                            <td>يمكن أن يصرف الماء بسرعة في التربة الرملية جدًا</td>
+                                            <td>يُضاف إلى خلطات التربة لتحسين قوامها</td>
+                                        </tr>
+                                        <tr>
+                                            <td>فيرموكيوليت</td>
+                                            <td>مادة سيليكاتية معدنية تتمدد بالحرارة لتصبح مسامية</td>
+                                            <td>يحتفظ بالماء والمغذيات، ويزيد من سعة التبادل الكاتيوني، ويحسن تهوية التربة</td>
+                                            <td>غير مستقر على المدى الطويل وله درجة قلوية مرتفعة</td>
+                                            <td>يُضاف إلى خلطات التربة لتحسين الاحتفاظ بالماء</td>
+                                        </tr>
+                                        <tr>
+                                            <td>برليت</td>
+                                            <td>صخر بركاني خفيف ومسامي ينتفخ بالحرارة العالية</td>
+                                            <td>خفيف الوزن، ويعزز التهوية، ويحتفظ بالماء بشكل جيد</td>
+                                            <td>خفيف جدًا مما يجعله عرضة للانجراف، وغباره قد يسبب مشاكل تنفسية</td>
+                                            <td>يُضاف إلى خلطات التربة، يستخدم في أنظمة الزراعة المائية</td>
+                                        </tr>
+                                        <tr>
+                                            <td>خفاف</td>
+                                            <td>صخر بركاني مسامي وخفيف الوزن</td>
+                                            <td>يحسن تهوية التربة، يوازن الرطوبة، وبنيته دائمة ومستقرة</td>
+                                            <td>مقاومة انضغاطه أقل من الخرسانة التقليدية</td>
+                                            <td>يُستخدم كمادة لتحسين التربة الزراعية</td>
+                                        </tr>
+                                        <tr>
+                                            <td>صوف صخري</td>
+                                            <td>صخور البازلت والجرانيت</td>
+                                            <td>يحتفظ بالماء، يوفر تهوية جيدة للجذور، معقم</td>
+                                            <td>درجة حموضته عالية، غير قابل للتحلل، وغباره قد يسبب تهيجًا للجلد</td>
+                                            <td>يستخدم بشكل واسع في الزراعة المائية</td>
+                                        </tr>
+                                        <tr>
+                                            <td>صوف زجاجي</td>
+                                            <td>ألياف زجاجية</td>
+                                            <td>خفيف الوزن، غير قابل للاشتعال، عازل حراري وصوتي جيد</td>
+                                            <td>أليافه هشة، يتطلب حماية من الرطوبة</td>
+                                            <td>يستخدم في العزل الحراري، وليس كبيئة زراعية مباشرة</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- خلطات البيئات -->
+                        <div class="subsection">
+                            <h5 class="subsection-title">خلطات البيئات</h5>
+                            
+                            <p>
+                                تعتمد الزراعة الحديثة على خلط البيئات المختلفة لتحقيق أفضل توازن بين الاحتفاظ بالماء والتهوية. على سبيل المثال، خلطة شائعة لزراعة الأسطح تتكون من البيتموس والبيرلايت والرمل بنسبة 2:2:1. هذه الممارسة تُعد أساس الزراعة بدون تربة، وتُظهر أهمية فهم خصائص كل مادة لتحقيق أقصى استفادة من الموارد المتاحة.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- نظم مزارع البيئات -->
+                    <div class="subsection">
+                        <h4 class="subsection-title">نظم مزارع البيئات</h4>
+                        
+                        <p>
+                            تتعدد نظم الزراعة المنزلية لتناسب مختلف المساحات والأهداف:
+                        </p>
+                        
+                        <div class="custom-list">
+                            <li><strong>نظام المراقد:</strong> يُستخدم لزراعة المحاصيل الورقية في ترابيزات خشبية.</li>
+                            <li><strong>نظام الأكياس والأصص:</strong> لإنتاج المحاصيل الثمرية مثل الطماطم والخيار، أو المحاصيل الورقية التي تحتاج حيزًا أكبر للجذور.</li>
+                            <li><strong>نظام الأجولة المعلقة:</strong> مناسب للأماكن الضيقة لزراعة نباتات صغيرة مثل الفراولة والفاصوليا.</li>
+                            <li><strong>نظام البراميل والحاويات:</strong> يُستخدم لزراعة الأشجار الكبيرة مثل أشجار الفاكهة ونباتات الزينة.</li>
+                            <li><strong>نظام الحاويات (Container Farming):</strong> يمثل أحد أكثر النظم ابتكارًا، حيث يتم تحويل حاويات شحن إلى مزارع عمودية مغلقة تستخدم الزراعة المائية. يتميز هذا النظام بأنه يوفر إنتاجية عالية في مساحة صغيرة، ويعزل النباتات عن الآفات والظروف الجوية القاسية، ويستخدم كمية قليلة جدًا من الماء. كما أنه قابل للنقل والتوسع.</li>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- البذور والتقاوي -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-seedling"></i> البذور والتقاوي
+                    </h3>
+                    
+                    <p>
+                        تُعتبر البذور هي الأساس لنجاح أي عملية زراعية، سواء كانت في المنزل أو في الحقل.
+                    </p>
+                    
+                    <div class="subsection">
+                        <h4 class="subsection-title">يشترط في البذور الجيدة</h4>
+                        
+                        <p>
+                            تتطلب البذور الجيدة شروطًا محددة لضمان إنبات ونمو صحي للنباتات. يجب أن تكون البذور ذات حيوية عالية، أي قادرة على الإنبات والنمو بشكل سليم. كما يجب أن تكون نظيفة وخالية من الأمراض الفطرية والحشرية. يُنصح باختيار الأصناف التي تتناسب مع ظروف المنطقة المزروعة، حيث أن بعض البذور تخضع لتعديلات لتتكيف مع مناطق معينة. يجب أن تكون البذور متجانسة في الشكل والحجم واللون لضمان نمو متسق. وأخيرًا، من الضروري تخزين البذور في مكان بارد وجاف بعيدًا عن الشمس للحفاظ على صلاحيتها وقدرتها على الإنبات.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الفصل الثاني: العمليات الزراعية المختلفة لخدمة النباتات وصيانتها -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-tools"></i> الفصل الثاني: العمليات الزراعية المختلفة لخدمة النباتات وصيانتها
+                </h2>
+                
+                <p>
+                    تُعد العمليات الزراعية الأساسية هي حجر الزاوية لنمو نباتات صحية ومثمرة، سواء في حديقة منزلية أو حقل واسع. إن إتقان هذه العمليات على نطاق صغير يزود المهندس الزراعي بالخبرة اللازمة لتطبيقها بفعالية على نطاق تجاري.
+                </p>
+                
+                <!-- طريقة الزراعة -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-seedling"></i> طريقة الزراعة
+                    </h3>
+                    
+                    <p>
+                        تتوقف طريقة الزراعة على نوع النبات والظروف المتاحة.
+                    </p>
+                    
+                    <div class="custom-list">
+                        <li><strong>الزراعة المباشرة:</strong> تُستخدم لبعض البذور التي تُزرع مباشرة في التربة.</li>
+                        <li><strong>الزراعة بالشتلات:</strong> تبدأ بزراعة البذور في مشاتل ثم تُنقل الشتلات إلى مكانها الدائم بعد أن تصبح قوية.</li>
+                        <li><strong>الري:</strong> يجب أن يكون الري بعد الزراعة لطيفًا لتجنب جرف البذور، ويفضل أن يكون بكميات قليلة على فترات متكررة للحفاظ على الرطوبة دون إغراق.</li>
+                    </div>
+                </div>
+                
+                <!-- التغطية (Mulching) -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-layer-group"></i> التغطية (Mulching)
+                    </h3>
+                    
+                    <p>
+                        هي عملية تغطية سطح التربة بطبقة من المواد العضوية أو غير العضوية.
+                    </p>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> مميزات التغطية
+                        </div>
+                        <p>
+                            تحافظ على رطوبة التربة وتُقلل من تبخر الماء. كما أنها تمنع نمو الحشائش الضارة وتُحسن بنية التربة وخصوبتها عند استخدام مواد عضوية.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- التدوير (Transplanting) -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-exchange-alt"></i> التدوير (Transplanting)
+                    </h3>
+                    
+                    <p>
+                        في الزراعة المنزلية، هو نقل النبات من وعاء إلى آخر أكبر عندما تتشابك جذوره وتستنفذ موارد البيئة القديمة. هذا المفهوم يُقابل في الزراعة الحقلية بمصطلح "الدورة الزراعية"، وهي استراتيجية لزراعة محاصيل مختلفة في نفس الأرض على فترات زمنية متتالية. يساعد هذا التدوير على منع استنزاف التربة وتراكم الآفات والأمراض.
+                    </p>
+                </div>
+                
+                <!-- التسميد -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-flask"></i> التسميد
+                    </h3>
+                    
+                    <p>
+                        هو إضافة العناصر الغذائية التي يحتاجها النبات والتي قد تكون ناقصة في التربة.
+                    </p>
+                    
+                    <div class="subsection">
+                        <h4 class="subsection-title">احتياجات النبات</h4>
+                        
+                        <p>
+                            يحتاج النبات إلى عناصر كبرى مثل النيتروجين (للنمو الخضري)، والفسفور (لتطور الجذور والأزهار)، والبوتاسيوم (لمقاومة الأمراض)، بالإضافة إلى عناصر صغرى مثل الحديد والزنك.
+                        </p>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h4 class="subsection-title">طرق التسميد</h4>
+                        
+                        <p>
+                            يُمكن أن يتم التسميد أرضيًا بخلط السماد بالتربة، أو ورقيًا برش المحاليل على الأوراق، أو من خلال أنظمة الري (Fertigation) وهي طريقة فعالة واقتصادية، خاصة في الزراعات الحديثة.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- الري -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-tint"></i> الري
+                    </h3>
+                    
+                    <p>
+                        هو إمداد النباتات بالماء على فترات منتظمة.
+                    </p>
+                    
+                    <div class="subsection">
+                        <h4 class="subsection-title">العوامل المؤثرة</h4>
+                        
+                        <p>
+                            تتوقف كمية وتوقيت الري على عدة عوامل، منها نوع المحصول، نوع التربة، والظروف الجوية.
+                        </p>
+                    </div>
+                    
+                    <div class="subsection">
+                        <h4 class="subsection-title">طرق الري</h4>
+                        
+                        <p>
+                            تتضمن طرق الري الشائعة الري بالخرطوم، والرشاشات، والري بالتنقيط.
+                        </p>
+                    </div>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> الري بالتنقيط
+                        </div>
+                        <p>
+                            يُعد من أكثر الطرق كفاءةً، حيث يوصل الماء مباشرة إلى منطقة الجذور، مما يُقلل من هدر المياه بنسبة تصل إلى 50% مقارنة بالطرق التقليدية، ويُقلل من نمو الحشائش.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- التقليم -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-cut"></i> التقليم
+                    </h3>
+                    
+                    <p>
+                        هو عملية إزالة الأجزاء الميتة أو المريضة أو الزائدة من النبات.
+                    </p>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> مميزات التقليم
+                        </div>
+                        <p>
+                            يُحسن من شكل النبات، ويشجع النمو الجديد، ويُزيد من الإنتاجية، ويُحسن التهوية مما يُقلل من انتشار الأمراض.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- رش وتنظيف النباتات -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-spray-can"></i> رش وتنظيف النباتات
+                    </h3>
+                    
+                    <p>
+                        يُعد تنظيف النباتات من الغبار والحشرات أمرًا مهمًا لصحة النبات. يمكن أن يتم ذلك عن طريق الرش بالماء أو مسح الأوراق بقطعة قماش ناعمة مبللة، مما يساعد النبات على تبادل الغازات وامتصاص الضوء بشكل أفضل.
+                    </p>
+                </div>
+                
+                <!-- مقاومة الأمراض والآفات -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-bug"></i> مقاومة الأمراض والآفات
+                    </h3>
+                    
+                    <p>
+                        تُعد المكافحة المتكاملة للآفات (Integrated Pest Management, IPM) نهجًا شاملاً يهدف إلى التحكم في أعداد الآفات تحت مستوى الضرر الاقتصادي بدلاً من استئصالها بالكامل.
+                    </p>
+                    
+                    <div class="custom-list">
+                        <li><strong>المكافحة الوقائية:</strong> تشمل اختيار أصناف نباتية مقاومة، وتوفير تهوية جيدة، واستخدام تربة نظيفة ومعقمة.</li>
+                        <li><strong>المكافحة الميكانيكية:</strong> تتضمن الإزالة اليدوية للحشرات واستخدام المصائد.</li>
+                        <li><strong>المكافحة البيولوجية:</strong> استخدام الأعداء الطبيعيين للآفات، مثل الحشرات النافعة.</li>
+                        <li><strong>المبيدات الطبيعية:</strong> يمكن تحضير مبيدات طبيعية من مكونات مثل الثوم، وزيت النيم، والصابون.</li>
+                    </div>
+                </div>
+                
+                <!-- كيفية العناية بالنباتات خلال إجازات السفر -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-suitcase"></i> كيفية العناية بالنباتات خلال إجازات السفر
+                    </h3>
+                    
+                    <p>
+                        يمكن الحفاظ على صحة النباتات أثناء الغياب من خلال عدة طرق، منها نقلها إلى مكان مظلل لتقليل فقدان الرطوبة، واستخدام أواني ذاتية الري، أو أنظمة ري أوتوماتيكية.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- الفصل الثالث: طرق زراعة المحاصيل البقولية في مصر -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-seedling"></i> الفصل الثالث: طرق زراعة المحاصيل البقولية في مصر
+                </h2>
+                
+                <p>
+                    تُعد المحاصيل البقولية جزءًا أساسيًا من النظام الغذائي والزراعي في مصر، وتتطلب ظروفًا محددة للنمو والإنتاج. إن فهم هذه الظروف يساهم في زيادة الإنتاجية وتحسين جودة المحصول.
+                </p>
+                
+                <div class="custom-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المحصول</th>
+                                <th>العروة الزراعية</th>
+                                <th>أشهر الزراعة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>البامية</td>
+                                <td>صيفية مبكرة</td>
+                                <td>يناير (مناطق دافئة فقط)</td>
+                            </tr>
+                            <tr>
+                                <td>البامية</td>
+                                <td>صيفية متأخرة</td>
+                                <td>فبراير - مايو (معظم أنحاء مصر)</td>
+                            </tr>
+                            <tr>
+                                <td>البامية</td>
+                                <td>خريفية</td>
+                                <td>يوليو - أغسطس (الصعيد ومناطق بالوجه البحري)</td>
+                            </tr>
+                            <tr>
+                                <td>البسلة</td>
+                                <td>شتوية</td>
+                                <td>أكتوبر - نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>الترمس</td>
+                                <td>شتوية</td>
+                                <td>أكتوبر - نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>الحلبة</td>
+                                <td>شتوية</td>
+                                <td>منتصف أكتوبر - منتصف نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>الحمص</td>
+                                <td>شتوية</td>
+                                <td>النصف الأول من نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>العدس</td>
+                                <td>شتوية</td>
+                                <td>الربيع (أواخر أبريل - أوائل مايو)</td>
+                            </tr>
+                            <tr>
+                                <td>الفاصوليا</td>
+                                <td>شتوية</td>
+                                <td>سبتمبر - أكتوبر</td>
+                            </tr>
+                            <tr>
+                                <td>الفول البلدي</td>
+                                <td>شتوية</td>
+                                <td>أكتوبر - نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>اللوبيا</td>
+                                <td>صيفية</td>
+                                <td>مارس - أغسطس</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>البامية</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    تُزرع في عروات صيفية وخريفية. تحتاج إلى درجات حرارة تتراوح بين 25-35 درجة مئوية وضوء شمس مباشر لمدة لا تقل عن 6 ساعات. من مشاكلها الحساسية للبرد والرطوبة الشديدة، والتي قد تؤدي إلى تساقط الأزهار. يتم الحصاد بعد 60-75 يومًا في العروة الصيفية.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>البسلة</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    تُزرع في فصل الشتاء من منتصف أكتوبر إلى منتصف نوفمبر. يمكن زراعة الذرة بجوارها لحمايتها من الصقيع. تحتاج البسلة إلى عناصر غذائية مثل الفسفور، البورون، والكالسيوم لزيادة الإنتاجية.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الترمس</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرع في الخريف. يجب إجراء التلقيح البكتيري للبذور، خاصة في الأراضي الجديدة. من مشاكله الحساسية للري، حيث أن زيادته تسبب انتشار أمراض الذبول وعفن الجذور، بينما نقصه يؤدي إلى ضعف المحصول.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الحلبة</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    تُزرع في المناخ المعتدل البارد خلال الفترة من منتصف أكتوبر إلى منتصف نوفمبر. من أمراضها الشائعة البياض الدقيقي وأعفان الجذور. تُحصد في بداية شهر مارس.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الحمص</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرع في النصف الأول من نوفمبر. يفضل التربة الرملية جيدة الصرف. من مشاكله الذبول الفيوزاري، ويمكن التغلب عليه بتدوير المحاصيل لتجنب تراكم مسببات الأمراض في التربة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>العدس</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرع في الربيع. يحتاج إلى تربة جيدة الصرف وغنية بالمواد العضوية. من مشاكله الرئيسية تعفن الجذور بسبب الإفراط في الري.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الفول البلدي</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرع في الخريف من أكتوبر إلى نوفمبر. من أبرز مشاكله آفة المن، التي تنتشر بسبب الزراعة المبكرة، وحشيشة الهالوك. يمكن التغلب على الهالوك من خلال الزراعة المتأخرة واستخدام بذور مقاومة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>اللوبيا</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    تُزرع من مارس إلى أغسطس، وتتحمل الزراعة في الأراضي الرملية والملحية. من المهم استخدام السماد البلدي المتحلل للحفاظ على رطوبة التربة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الفصل الرابع: طرق زراعة محاصيل الخضر والفاكهة في مصر -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-apple-alt"></i> الفصل الرابع: طرق زراعة محاصيل الخضر والفاكهة في مصر
+                </h2>
+                
+                <p>
+                    تُظهر البيانات أن لكل محصول من الخضر والفاكهة ظروفًا مثلى للنمو ومواعيد زراعة محددة تتوافق مع الفصول المناخية في مصر.
+                </p>
+                
+                <div class="custom-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المحصول</th>
+                                <th>العروة الزراعية</th>
+                                <th>أشهر الزراعة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>باذنجان</td>
+                                <td>صيفية مبكرة</td>
+                                <td>يناير - منتصف فبراير</td>
+                            </tr>
+                            <tr>
+                                <td>باذنجان</td>
+                                <td>صيفية</td>
+                                <td>فبراير - مارس</td>
+                            </tr>
+                            <tr>
+                                <td>باذنجان</td>
+                                <td>خريفية</td>
+                                <td>يونيو (تشتل في يوليو - أغسطس)</td>
+                            </tr>
+                            <tr>
+                                <td>بطاطس</td>
+                                <td>صيفية (نيلية)</td>
+                                <td>أغسطس - منتصف فبراير</td>
+                            </tr>
+                            <tr>
+                                <td>بطيخ/شمام</td>
+                                <td>صيفية</td>
+                                <td>فبراير - أبريل</td>
+                            </tr>
+                            <tr>
+                                <td>بقدونس</td>
+                                <td>شتوية/ربيعية</td>
+                                <td>أكتوبر - يناير</td>
+                            </tr>
+                            <tr>
+                                <td>جزر</td>
+                                <td>شتوية</td>
+                                <td>أكتوبر - نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>جرجير</td>
+                                <td>شتوية/ربيعية</td>
+                                <td>سبتمبر - مارس</td>
+                            </tr>
+                            <tr>
+                                <td>خس</td>
+                                <td>شتوية/ربيعية</td>
+                                <td>أكتوبر - نوفمبر / فبراير - أبريل</td>
+                            </tr>
+                            <tr>
+                                <td>خيار</td>
+                                <td>صيفية/شتوية</td>
+                                <td>فبراير - مارس / أغسطس - سبتمبر</td>
+                            </tr>
+                            <tr>
+                                <td>سبانخ</td>
+                                <td>شتوية</td>
+                                <td>أكتوبر - نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>طماطم</td>
+                                <td>صيفية/خريفية</td>
+                                <td>أغسطس - أكتوبر</td>
+                            </tr>
+                            <tr>
+                                <td>قلقاس</td>
+                                <td>صيفية</td>
+                                <td>منتصف فبراير - أبريل</td>
+                            </tr>
+                            <tr>
+                                <td>قنبيط</td>
+                                <td>شتوية/ربيعية</td>
+                                <td>مايو - يونيو (في المشتل)</td>
+                            </tr>
+                            <tr>
+                                <td>كرنب</td>
+                                <td>شتوية/ربيعية</td>
+                                <td>أكتوبر - ديسمبر</td>
+                            </tr>
+                            <tr>
+                                <td>كوسة</td>
+                                <td>صيفية/نيلية/شتوية</td>
+                                <td>فبراير - مارس / يوليو - أغسطس / ديسمبر - يناير</td>
+                            </tr>
+                            <tr>
+                                <td>لفت</td>
+                                <td>شتوية</td>
+                                <td>أكتوبر - ديسمبر</td>
+                            </tr>
+                            <tr>
+                                <td>فجل بلدي</td>
+                                <td>شتوية</td>
+                                <td>أكتوبر - مارس</td>
+                            </tr>
+                            <tr>
+                                <td>فراولة</td>
+                                <td>خريفية</td>
+                                <td>سبتمبر - نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>فلفل</td>
+                                <td>خريفية/صيفية</td>
+                                <td>أغسطس - سبتمبر</td>
+                            </tr>
+                            <tr>
+                                <td>ملوخية</td>
+                                <td>صيفية/ربيعية</td>
+                                <td>فبراير - مارس</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الباذنجان</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرع في عدة عروات، وتُعد الحرارة عاملاً مقيدًا لنموه. يحتاج إلى درجات حرارة بين 20-30 درجة مئوية. يُعد الصقيع أو الحرارة المفرطة أكبر مشاكل الزراعة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>البطاطس</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    تُزرع في موسمين رئيسيين: الخريف والربيع. تُفضل التربة الخفيفة، حيث أن التربة الطينية قد تعيق تكوين الدرنات.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>البطيخ والشمام</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرعان من فبراير إلى مايو في معظم المناطق. يُعد المناخ العامل المقيد لنموهما، حيث يحتاجان إلى درجات حرارة بين 18-35 درجة مئوية. من مشاكل الزراعة تساقط الأزهار بسبب الحرارة العالية أو الري المفرط.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الخس</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يحتاج إلى جو بارد للنمو. تُعد أمراض مثل العفن الأبيض وتعفن الجذور من المشاكل الشائعة التي تنتج عن الإفراط في الري أو عدم اتباع دورة زراعية مناسبة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الطماطم والفلفل</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرعان في عروات خريفية وصيفية. يفضلان التربة الخصبة جيدة الصرف وذات درجة حموضة تتراوح بين 6-7. من المشاكل التي تواجه زراعتهما الاكتظاظ النباتي، الذي يمكن تجنبه بالتقليم والتعريش.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>القلقاس</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرع في أواخر الشتاء والربيع. يفضل الأراضي الصفراء الثقيلة جيدة الصرف. من آفاته دودة ورق القطن والنيماتودا.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>القنبيط والكرنب</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يفضلان المواسم الباردة. يُزرع القنبيط في المشتل من مايو إلى يونيو، ثم تُنقل الشتلات إلى الحقل في يوليو وأغسطس. من المهم الري المنتظم وتجنب الإفراط في التسميد.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الكوسة</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يمكن زراعتها على مدار العام في ثلاث عروات: صيفية، نيلية، وشتوية. من مشكلاتها الحساسية للإفراط في الري، الذي يسبب أمراض الذبول والبياض الدقيقي.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الفراولة</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُفضل زراعتها في الخريف. تحتاج إلى تربة غنية بالمواد العضوية، وري منتظم مع تجنب ري الأوراق والثمار لتفادي الأمراض الفطرية.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الفصل الخامس: طرق زراعة النباتات الطبية والعطرية في مصر -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-leaf"></i> الفصل الخامس: طرق زراعة النباتات الطبية والعطرية في مصر
+                </h2>
+                
+                <p>
+                    تُعد زراعة النباتات الطبية والعطرية من القطاعات الواعدة اقتصاديًا، خاصة في مصر. تُظهر هذه الزراعات أهمية فهم الظروف المثلى للنمو لتحديد جدواها الاقتصادية.
+                </p>
+                
+                <div class="custom-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المحصول</th>
+                                <th>العروة الزراعية</th>
+                                <th>أشهر الزراعة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>بردقوش</td>
+                                <td>شتوي (بذور)</td>
+                                <td>نهاية أكتوبر</td>
+                            </tr>
+                            <tr>
+                                <td>بردقوش</td>
+                                <td>ربيعي (شتلات)</td>
+                                <td>فبراير</td>
+                            </tr>
+                            <tr>
+                                <td>ريحان</td>
+                                <td>ربيعي</td>
+                                <td>منتصف فبراير - أواخر مارس</td>
+                            </tr>
+                            <tr>
+                                <td>زعتر</td>
+                                <td>شتوي</td>
+                                <td>منتصف سبتمبر - منتصف نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>زعتر</td>
+                                <td>ربيعي</td>
+                                <td>منتصف فبراير - منتصف مارس</td>
+                            </tr>
+                            <tr>
+                                <td>زعفران</td>
+                                <td>ربيعي/صيفي</td>
+                                <td>أبريل - مايو</td>
+                            </tr>
+                            <tr>
+                                <td>زعفران</td>
+                                <td>خريفي</td>
+                                <td>أغسطس - سبتمبر</td>
+                            </tr>
+                            <tr>
+                                <td>شبت</td>
+                                <td>شتوي/ربيعي</td>
+                                <td>أكتوبر - مارس</td>
+                            </tr>
+                            <tr>
+                                <td>كمون</td>
+                                <td>شتوي</td>
+                                <td>أكتوبر - نوفمبر</td>
+                            </tr>
+                            <tr>
+                                <td>كزبرة</td>
+                                <td>شتوي/ربيعي</td>
+                                <td>أكتوبر - مارس</td>
+                            </tr>
+                            <tr>
+                                <td>مريمية</td>
+                                <td>ربيعي</td>
+                                <td>بداية الربيع أو منتصفه</td>
+                            </tr>
+                            <tr>
+                                <td>نعناع</td>
+                                <td>خريفي</td>
+                                <td>سبتمبر</td>
+                            </tr>
+                            <tr>
+                                <td>نعناع</td>
+                                <td>ربيعي</td>
+                                <td>فبراير</td>
+                            </tr>
+                            <tr>
+                                <td>ينسون</td>
+                                <td>شتوي</td>
+                                <td>أكتوبر - نوفمبر</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الريحان</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرع من منتصف فبراير حتى أواخر مارس. من أبرز مشاكله الذبول وأعفان الجذور، التي يمكن الوقاية منها بتعقيم التربة واستخدام بذور من مصادر موثوقة.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الزعتر</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرع في موسمين رئيسيين. يحتاج إلى تربة خفيفة جيدة الصرف وضوء شمس كافٍ.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>الزعفران</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُلقّب "بالذهب الأحمر" لقيمته الاقتصادية العالية. يحتاج إلى مناخ شبه استوائي دافئ وشمس كاملة لمدة 8-12 ساعة يوميًا. من مشاكله التكلفة العالية للبصيلات وانخفاض الإنتاجية في السنة الأولى.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>العتر البلدي</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    نبات عشبي معمّر. يُزرع في أراضٍ جيدة الصرف. يُفضل تجديد زراعته كل 2-3 سنوات.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion(this)">
+                            <span>النعناع</span>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>
+                                    يُزرع في عروتين: عروة خريفية في سبتمبر وعروة ربيعية في فبراير. يمكن زراعته بالعقل، ويُفضل وضعه في مكان يتعرض للشمس جزئيًا.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- خاتمة: استشراف المستقبل والتوصيات العملية -->
+            <div class="content-card fade-in">
+                <h2 class="chapter-title">
+                    <i class="fas fa-flag-checkered"></i> خاتمة: استشراف المستقبل والتوصيات العملية
+                </h2>
+                
+                <p>
+                    إن استعراض هذه العناوين المتعلقة بالزراعة المنزلية يكشف عن عمق المعرفة التي يمكن للمهندس الزراعي اكتسابها وتطبيقها على نطاق الحقول الواسعة. فالزراعة المنزلية ليست مجرد نشاط ترفيهي، بل هي مدرسة عملية للابتكار الزراعي المستدام.
+                </p>
+                
+                <!-- الدمج بين العقلية المنزلية والعلم الحقلي -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-brain"></i> الدمج بين العقلية المنزلية والعلم الحقلي
+                    </h3>
+                    
+                    <p>
+                        إن العقلية التي تُبنى من خلال الزراعة المنزلية هي عقلية التجريب والمراقبة الدقيقة. عندما يختبر المهندس الزراعي تأثير خلطة تربة جديدة على نبات واحد، أو يُراقب تطور آفة في بيئة محكمة، فإنه يُنمّي قدرة على حل المشكلات بشكل منهجي. هذه الخبرة تُترجم إلى مهارات قيمة في الزراعة الحقلية، حيث يمكنه التعامل مع تحديات أكبر بمرونة وكفاءة.
+                    </p>
+                </div>
+                
+                <!-- توصيات عملية للمهندس الزراعي -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-clipboard-list"></i> توصيات عملية للمهندس الزراعي
+                    </h3>
+                    
+                    <p>
+                        يمكن للمهندس الزراعي تطبيق مفاهيم الزراعة المنزلية في الحقل من خلال:
+                    </p>
+                    
+                    <div class="stats-container">
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-flask"></i></div>
+                            <div class="card-title">إنشاء وحدات زراعية اختبارية مصغرة</div>
+                            <div class="card-content">يمكن تصميم مساحات صغيرة في المزرعة لتقليد بيئة الزراعة المنزلية، مما يسمح باختبار أصناف جديدة، أو تقييم محاليل مغذية، أو دراسة تأثير أنظمة ري مبتكرة قبل تطبيقها على نطاق واسع.</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-tint"></i></div>
+                            <div class="card-title">تطبيق تقنيات إدارة الموارد</div>
+                            <div class="card-content">تُظهر أنظمة الزراعة المنزلية كفاءة عالية في استخدام المياه والأسمدة. يمكن تطبيق هذه التقنيات، مثل الري بالتنقيط، في الحقول لتقليل الهدر المائي وتوفير التكاليف، خاصة في المناطق التي تعاني من ندرة المياه.</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-bug"></i></div>
+                            <div class="card-title">تبني استراتيجيات المكافحة المتكاملة للآفات (IPM)</div>
+                            <div class="card-content">إن الخبرة المكتسبة في تحديد الآفات ومكافحتها يدويًا أو باستخدام حلول طبيعية في المنزل، تُعد أساسًا لتصميم وتنفيذ برامج IPM شاملة في الحقول. هذا يقلل من الاعتماد على المبيدات الكيميائية ويحسن من سلامة الغذاء.</div>
+                        </div>
+                        
+                        <div class="interactive-card">
+                            <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                            <div class="card-title">استغلال البيئات البديلة في الزراعة المحمية</div>
+                            <div class="card-content">يمكن استخدام البيئات الزراعية البديلة مثل الصوف الصخري وألياف جوز الهند في أنظمة الزراعة المائية والعمودية داخل البيوت المحمية. هذا يتيح إنتاج المحاصيل خارج مواسمها التقليدية، خاصة ذات القيمة الاقتصادية العالية مثل الزعفران.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- رؤية مستقبلية -->
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-eye"></i> رؤية مستقبلية
+                    </h3>
+                    
+                    <div class="practical-value">
+                        <div class="practical-value-title">
+                            <i class="fas fa-lightbulb"></i> مستقبل الزراعة
+                        </div>
+                        <p>
+                            يُتوقع أن يُصبح الدمج بين الزراعة الحضرية والتقليدية جزءًا لا يتجزأ من تحقيق الأمن الغذائي المستدام. فبينما تزيد الزراعة المنزلية من الوعي المجتمعي بأهمية الغذاء المحلي، وتوفر مساحات خضراء داخل المدن، فإنها تُصبح في الوقت نفسه نقطة انطلاق لتطبيق حلول مبتكرة وفعّالة على نطاق واسع، مما يُعزز من دور المهندس الزراعي كعنصر رئيسي في بناء مستقبل زراعي أكثر استدامة ومرونة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- صفحة الاختبار -->
+        <div id="quiz-page" class="content-page">
+            <div class="content-card fade-in">
+                <h2>اختبار الزراعة المنزلية</h2>
+                <p style="margin: 20px 0; line-height: 1.8; font-size: 1.1rem;">
+                    اختبر معرفتك في مجال الزراعة المنزلية ودور المهندس الزراعي في الحقل من خلال هذا الاختبار الاحترافي المكون من 20 سؤالاً متعدد الخيارات.
+                </p>
+                <div style="background: var(--light-bg); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 10px;">معلومات الاختبار:</h3>
+                    <ul class="custom-list">
+                        <li>عدد الأسئلة: 20 سؤال</li>
+                        <li>نوع الأسئلة: اختيار من متعدد</li>
+                        <li>مدة الاختبار: 5 دقائق</li>
+                        <li>يجب الإجابة على جميع الأسئلة</li>
+                    </ul>
+                </div>
+                <button class="start-btn" onclick="startQuiz()">
+                    <i class="fas fa-play"></i> بدء الاختبار
+                </button>
+            </div>
+            
+            <div id="quiz-container" class="quiz-container content-card" style="display: none;">
+                <div class="quiz-header">
+                    <div class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">05:00</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                            <span>السؤال <span id="current-question">1</span> من 20</span>
+                            <span id="progress-percentage">5%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question" id="question-text"></div>
+                    <div class="options" id="options-container"></div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="nav-btn" id="prev-btn" onclick="previousQuestion()" disabled>
+                        <i class="fas fa-chevron-right"></i> السابق
+                    </button>
+                    <button class="nav-btn" id="next-btn" onclick="nextQuestion()">
+                        التالي <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+                
+                <button class="nav-btn submit-btn" id="submit-btn" onclick="submitQuiz()" style="display: none;">
+                    <i class="fas fa-paper-plane"></i> تسليم الاختبار
+                </button>
+            </div>
+            
+            <div id="results-container" class="results-container content-card" style="display: none;">
+                <div class="results-header">
+                    <h2 class="results-title">نتيجة الاختبار</h2>
+                    <div class="score" id="score"></div>
+                    <p id="score-message"></p>
+                </div>
+                
+                <div class="results-details">
+                    <div class="result-item">
+                        <div class="result-value correct" id="correct-count">0</div>
+                        <div class="result-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value incorrect" id="incorrect-count">0</div>
+                        <div class="result-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="percentage">0%</div>
+                        <div class="result-label">النسبة المئوية</div>
+                    </div>
+                </div>
+                
+                <div class="review-container">
+                    <h3 class="review-title">مراجعة الإجابات</h3>
+                    <div id="review-items"></div>
+                </div>
+                
+                <button class="nav-btn restart-btn" onclick="restartQuiz()">
+                    <i class="fas fa-redo"></i> إعادة الاختبار
+                </button>
+            </div>
+        </div>
+        
+        <!-- زر التمرير للأعلى -->
+        <div class="scroll-top" id="scroll-top" onclick="scrollToTop()">
+            <i class="fas fa-arrow-up"></i>
+        </div>
+    </div>
+    
+    <script>
+        // بيانات الأسئلة
+        const questions = [
+            {
+                question: "ما هو الهدف الرئيسي للزراعة المنزلية وفقًا للتقرير؟",
+                options: [
+                    "توفير الطعام الطازج فقط",
+                    "تمثل مختبرًا مصغرًا للابتكار الزراعي المستدام",
+                    "تحسين الديكور المنزلي فقط",
+                    "زيادة قيمة العقارات"
+                ],
+                correctAnswer: 1,
+                explanation: "تُعد الزراعة المنزلية، وخاصة زراعة الأسطح والشرفات، أكثر من مجرد هواية؛ فهي تمثل مختبرًا مصغرًا للابتكار الزراعي المستدام."
+            },
+            {
+                question: "ما هي الفائدة الرئيسية للزراعة المنزلية للمهندس الزراعي؟",
+                options: [
+                    "توفير الدخل الإضافي فقط",
+                    "اكتساب خبرة عملية في بيئة محكمة",
+                    "تحسين اللياقة البدنية فقط",
+                    "زيادة فرص العمل في المدن"
+                ],
+                correctAnswer: 1,
+                explanation: "تكتسب الزراعة المنزلية أهمية متزايدة للمهندس الزراعي نظرًا لفوائدها المتعددة التي تتجاوز الجوانب الترفيهية. إنها توفر فرصة فريدة لاكتساب خبرة عملية في بيئة محكمة."
+            },
+            {
+                question: "كيف يمكن للمهندس الزراعي استخدام حديقته المنزلية؟",
+                options: [
+                    "للترفيه فقط",
+                    "كبيئة تجريبية لاختبار أصناف نباتية جديدة وتقييم تأثير المحاليل المغذية",
+                    "لزراعة المحاصيل التجارية فقط",
+                    "للاسترخاء بعد العمل"
+                ],
+                correctAnswer: 1,
+                explanation: "يمكن للمهندس الزراعي أن يستخدم حديقته المنزلية كبيئة تجريبية لاختبار أصناف نباتية جديدة، وتقييم تأثير المحاليل المغذية المختلفة، ومراقبة دورات حياة الآفات والأمراض بشكل دقيق."
+            },
+            {
+                question: "ما هي أحد التحديات التي تواجه الزراعة الحقلية والتي يمكن للزراعة المنزلية مساعدتها في حلها؟",
+                options: [
+                    "زيادة عدد المزارعين",
+                    "ندرة المياه وتدهور التربة وتغير المناخ",
+                    "زيادة أسعار المبيدات",
+                    "نقص الأسمدة"
+                ],
+                correctAnswer: 1,
+                explanation: "إن التحديات المتزايدة التي تواجه الزراعة الحقلية، مثل ندرة المياه وتدهور التربة وتغير المناخ، تتطلب حلولاً مبتكرة وفعالة. وتوفر الزراعة المنزلية منصة مثالية لاختبار هذه الحلول على نطاق صغير ومنخفض التكلفة قبل تطبيقها تجاريًا."
+            },
+            {
+                question: "ما هي الفائدة البيئية لزراعة الأسطح والشرفات؟",
+                options: [
+                    "زيادة استهلاك الطاقة",
+                    "تحسين جودة الهواء في المدن من خلال امتصاص الملوثات",
+                    "زيادة ضوضاء المدن",
+                    "تقليل المساحات الخضراء"
+                ],
+                correctAnswer: 1,
+                explanation: "تساهم هذه الزراعات في تحسين جودة الهواء في المدن من خلال امتصاص الملوثات مثل ثاني أكسيد النيتروجين والجسيمات العالقة."
+            },
+            {
+                question: "ما هي إحدى الفوائد الاقتصادية للزراعة المنزلية؟",
+                options: [
+                    "زيادة استهلاك الطعام المستورد",
+                    "الحصول على منتجات طازجة وصحية وعضوية خالية من المبيدات",
+                    "زيادة تكاليف النقل",
+                    "زيادة الاعتماد على الأسواق"
+                ],
+                correctAnswer: 1,
+                explanation: "تتيح هذه الزراعات للأفراد الحصول على منتجات طازجة وصحية وعضوية خالية من المبيدات، مما يقلل من النفقات المالية على المدى الطويل."
+            },
+            {
+                question: "ما هو أحد أسباب فشل زراعة الأسطح والشرفات؟",
+                options: [
+                    "استخدام تربة ذات جودة عالية",
+                    "اختيار نباتات غير مناسبة لظروف المناخ والإضاءة المتاحة",
+                    "الري المنتظم",
+                    "التسميد المتوازن"
+                ],
+                correctAnswer: 1,
+                explanation: "يشمل ذلك اختيار نباتات غير مناسبة لظروف المناخ والإضاءة المتاحة. فالنباتات تحتاج إلى قدر معين من أشعة الشمس، وقد تفشل إذا كانت المساحة مظللة بشكل دائم."
+            },
+            {
+                question: "ما هي البيئات الزراعية البديلة؟",
+                options: [
+                    "التربة التقليدية فقط",
+                    "أوساط نمو لا تعتمد على التربة التقليدية، بل تتكون من مواد عضوية أو غير عضوية",
+                    "المياه فقط",
+                    "الهواء فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "البيئات الزراعية البديلة هي أوساط نمو لا تعتمد على التربة التقليدية، بل تتكون من مواد عضوية أو غير عضوية تُوفر الدعم الميكانيكي والفيزيائي للنباتات."
+            },
+            {
+                question: "ما هو البيتموس؟",
+                options: [
+                    "مادة غير عضوية",
+                    "مادة عضوية متحللة توجد في المناطق الرطبة",
+                    "نوع من البلاستيك",
+                    "معدن نادر"
+                ],
+                correctAnswer: 1,
+                explanation: "البيتموس هو مادة عضوية متحللة توجد في المناطق الرطبة، ويُعتبر من أكثر البيئات شيوعًا واستخدامًا عالميًا."
+            },
+            {
+                question: "ما هي ميزة البيرلايت كبيئة زراعية؟",
+                options: [
+                    "ثقيل الوزن",
+                    "يحسن التهوية ويعزز الاحتفاظ بالماء",
+                    "يقلل من تهوية التربة",
+                    "غير مناسب للزراعة المائية"
+                ],
+                correctAnswer: 1,
+                explanation: "البيرلايت هو صخر بركاني خفيف ومسامي ينتفخ بالحرارة العالية، ويتميز بكونه خفيف الوزن، ويعزز التهوية، ويحتفظ بالماء بشكل جيد."
+            },
+            {
+                question: "ما هو نظام الحاويات (Container Farming)؟",
+                options: [
+                    "نظام تقليدي للزراعة في الحقول",
+                    "تحويل حاويات شحن إلى مزارع عمودية مغلقة تستخدم الزراعة المائية",
+                    "نظام لزراعة الأسمدة فقط",
+                    "نظام لتخزين المحاصيل"
+                ],
+                correctAnswer: 1,
+                explanation: "نظام الحاويات (Container Farming) يمثل أحد أكثر النظم ابتكارًا، حيث يتم تحويل حاويات شحن إلى مزارع عمودية مغلقة تستخدم الزراعة المائية."
+            },
+            {
+                question: "ما هو الشرط الأساسي في البذور الجيدة؟",
+                options: [
+                    "أن تكون كبيرة الحجم فقط",
+                    "أن تكون ذات حيوية عالية، أي قادرة على الإنبات والنمو بشكل سليم",
+                    "أن تكون ملونة فقط",
+                    "أن تكون قديمة"
+                ],
+                correctAnswer: 1,
+                explanation: "يجب أن تكون البذور ذات حيوية عالية، أي قادرة على الإنبات والنمو بشكل سليم. كما يجب أن تكون نظيفة وخالية من الأمراض الفطرية والحشرية."
+            },
+            {
+                question: "ما هي طريقة الزراعة بالشتلات؟",
+                options: [
+                    "زراعة البذور مباشرة في مكانها الدائم",
+                    "تبدأ بزراعة البذور في مشاتل ثم تُنقل الشتلات إلى مكانها الدائم بعد أن تصبح قوية",
+                    "زراعة النباتات الكبيرة فقط",
+                    "زراعة النباتات في الماء فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "الزراعة بالشتلات تبدأ بزراعة البذور في مشاتل ثم تُنقل الشتلات إلى مكانها الدائم بعد أن تصبح قوية."
+            },
+            {
+                question: "ما هي فائدة التغطية (Mulching)؟",
+                options: [
+                    "تزيد من تبخر الماء",
+                    "تحافظ على رطوبة التربة وتُقلل من تبخر الماء",
+                    "تزيد من نمو الحشائش",
+                    "تقلل من خصوبة التربة"
+                ],
+                correctAnswer: 1,
+                explanation: "تحافظ على رطوبة التربة وتُقلل من تبخر الماء. كما أنها تمنع نمو الحشائش الضارة وتُحسن بنية التربة وخصوبتها عند استخدام مواد عضوية."
+            },
+            {
+                question: "ما هو مفهوم التدوير (Transplanting) في الزراعة الحقلية؟",
+                options: [
+                    "نقل النبات من وعاء إلى آخر أكبر",
+                    "زراعة محاصيل مختلفة في نفس الأرض على فترات زمنية متتالية",
+                    "تدوير النباتات حول الشمس",
+                    "تغيير شكل الأرض"
+                ],
+                correctAnswer: 1,
+                explanation: "في الزراعة الحقلية، التدوير هو زراعة محاصيل مختلفة في نفس الأرض على فترات زمنية متتالية. يساعد هذا التدوير على منع استنزاف التربة وتراكم الآفات والأمراض."
+            },
+            {
+                question: "ما هي العناصر الغذائية الكبرى التي يحتاجها النبات؟",
+                options: [
+                    "الحديد والزنك فقط",
+                    "النيتروجين (للنمو الخضري)، والفسفور (لتطور الجذور والأزهار)، والبوتاسيوم (لمقاومة الأمراض)",
+                    "الكالسيوم والمغنيسيوم فقط",
+                    "الأكسجين والهيدروجين فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "يحتاج النبات إلى عناصر كبرى مثل النيتروجين (للنمو الخضري)، والفسفور (لتطور الجذور والأزهار)، والبوتاسيوم (لمقاومة الأمراض)، بالإضافة إلى عناصر صغرى مثل الحديد والزنك."
+            },
+            {
+                question: "ما هي ميزة الري بالتنقيط؟",
+                options: [
+                    "يزيد من هدر المياه",
+                    "يقلل من هدر المياه بنسبة تصل إلى 50% مقارنة بالطرق التقليدية",
+                    "لا يصلح للزراعة المنزلية",
+                    "يحتاج إلى طاقة عالية"
+                ],
+                correctAnswer: 1,
+                explanation: "يُعد الري بالتنقيط من أكثر الطرق كفاءةً، حيث يوصل الماء مباشرة إلى منطقة الجذور، مما يُقلل من هدر المياه بنسبة تصل إلى 50% مقارنة بالطرق التقليدية، ويُقلل من نمو الحشائش."
+            },
+            {
+                question: "ما هي فائدة التقليم؟",
+                options: [
+                    "يضعف النبات",
+                    "يُحسن من شكل النبات، ويشجع النمو الجديد، ويُزيد من الإنتاجية",
+                    "يقلل من عدد الأزهار",
+                    "يزيد من استهلاك الماء"
+                ],
+                correctAnswer: 1,
+                explanation: "التقليم يُحسن من شكل النبات، ويشجع النمو الجديد، ويُزيد من الإنتاجية، ويُحسن التهوية مما يُقلل من انتشار الأمراض."
+            },
+            {
+                question: "ما هي المكافحة المتكاملة للآفات (IPM)؟",
+                options: [
+                    "استخدام المبيدات الكيميائية فقط",
+                    "نهج شامل يهدف إلى التحكم في أعداد الآفات تحت مستوى الضرر الاقتصادي بدلاً من استئصالها بالكامل",
+                    "إزالة جميع الآفات يدويًا فقط",
+                    "استخدام الحشرات الضارة فقط"
+                ],
+                correctAnswer: 1,
+                explanation: "تُعد المكافحة المتكاملة للآفات (Integrated Pest Management, IPM) نهجًا شاملاً يهدف إلى التحكم في أعداد الآفات تحت مستوى الضرر الاقتصادي بدلاً من استئصالها بالكامل."
+            },
+            {
+                question: "متى تُزرع البامية في العروة الصيفية المتأخرة في مصر؟",
+                options: [
+                    "يناير فقط",
+                    "فبراير - مايو (معظم أنحاء مصر)",
+                    "يوليو - أغسطس فقط",
+                    "سبتمبر - أكتوبر"
+                ],
+                correctAnswer: 1,
+                explanation: "تُزرع البامية في العروة الصيفية المتأخرة في فبراير - مايو في معظم أنحاء مصر."
+            },
+            {
+                question: "ما هو المحصول الذي يُلقب بـ 'الذهب الأحمر' لقيمته الاقتصادية العالية؟",
+                options: [
+                    "الطماطم",
+                    "البطاطس",
+                    "الزعفران",
+                    "الريحان"
+                ],
+                correctAnswer: 2,
+                explanation: "الزعفران يُلقّب 'بالذهب الأحمر' لقيمته الاقتصادية العالية. يحتاج إلى مناخ شبه استوائي دافئ وشمس كاملة لمدة 8-12 ساعة يوميًا."
+            }
+        ];
+        
+        // متغيرات الحالة
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let timer;
+        let timeRemaining = 300; // 5 دقائق بالثواني
+        
+        // إعداد الخلفية ثلاثية الأبعاد
+        function init3DBackground() {
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0xf5f9f5, 1);
+            
+            // إنشاء أوراق شجر عائمة
+            const leaves = [];
+            const leafGeometry = new THREE.SphereGeometry(0.5, 6, 6);
+            
+            for (let i = 0; i < 50; i++) {
+                const leafMaterial = new THREE.MeshBasicMaterial({
+                    color: new THREE.Color(Math.random() * 0.2 + 0.4, Math.random() * 0.4 + 0.5, 0.2),
+                    transparent: true,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+                
+                const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
+                leaf.position.x = Math.random() * 100 - 50;
+                leaf.position.y = Math.random() * 100 - 50;
+                leaf.position.z = Math.random() * 30 - 15;
+                
+                leaf.rotation.x = Math.random() * Math.PI;
+                leaf.rotation.y = Math.random() * Math.PI;
+                
+                leaf.userData = {
+                    rotationSpeed: Math.random() * 0.01 + 0.005,
+                    floatSpeed: Math.random() * 0.01 + 0.005,
+                    floatRange: Math.random() * 2 + 1
+                };
+                
+                leaves.push(leaf);
+                scene.add(leaf);
+            }
+            
+            camera.position.z = 30;
+            
+            // حركة الأوراق
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                leaves.forEach(leaf => {
+                    leaf.rotation.x += leaf.userData.rotationSpeed;
+                    leaf.rotation.y += leaf.userData.rotationSpeed;
+                    leaf.position.y += Math.sin(Date.now() * leaf.userData.floatSpeed) * 0.01;
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // التعامل مع تغيير حجم الشاشة
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // عرض الصفحة المحددة
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            const pages = document.querySelectorAll('.content-page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // إزالة النشط من جميع أزرار التنقل
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // عرض الصفحة المحددة
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // تفعيل زر التنقل المحدد
+            const activeTab = Array.from(tabs).find(tab => tab.textContent.includes(
+                pageId === 'home' ? 'الرئيسية' : 
+                pageId === 'content' ? 'المحتوى' : 'الاختبار'
+            ));
+            if (activeTab) activeTab.classList.add('active');
+            
+            // التمرير إلى الأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // إذا كانت صفحة المحتوى، قم بتهيئة الرسم البياني
+            if (pageId === 'home') {
+                initHomeFarmingChart();
+            }
+        }
+        
+        // عرض قسم معين في صفحة المحتوى
+        function showSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+            
+            // إضافة تأثير تمييز للقسم
+            section.style.transition = 'all 0.5s ease';
+            section.style.transform = 'scale(1.02)';
+            section.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.2)';
+            
+            setTimeout(() => {
+                section.style.transform = 'scale(1)';
+                section.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            }, 1000);
+        }
+        
+        // تبديل الأكورديون
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const content = item.querySelector('.accordion-content');
+            const icon = header.querySelector('.accordion-icon');
+            
+            // إغلاق جميع العناصر الأخرى
+            const allItems = document.querySelectorAll('.accordion-item');
+            allItems.forEach(accItem => {
+                if (accItem !== item) {
+                    accItem.classList.remove('active');
+                    accItem.querySelector('.accordion-content').style.maxHeight = '0';
+                }
+            });
+            
+            // تبديل العنصر الحالي
+            item.classList.toggle('active');
+            
+            if (item.classList.contains('active')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+                content.style.maxHeight = '0';
+            }
+        }
+        
+        // تهيئة رسم بياني للزراعة المنزلية
+        function initHomeFarmingChart() {
+            const ctx = document.getElementById('homeFarmingChart');
+            if (!ctx) return;
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['الزراعة التقليدية', 'الزراعة المنزلية', 'الزراعة العمودية', 'الزراعة المائية'],
+                    datasets: [{
+                        label: 'كفاءة استخدام المياه (%)',
+                        data: [30, 70, 85, 95],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(75, 192, 192, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'مقارنة كفاءة استخدام المياه بين أنظمة الزراعة المختلفة',
+                            font: {
+                                size: 16,
+                                family: "'Tajawal', sans-serif"
+                            }
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // بدء الاختبار
+        function startQuiz() {
+            // إخفاء معلومات الاختبار وعرض حاوية الاختبار
+            document.querySelector('#quiz-page > .content-card').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            
+            // تهيئة إجابات المستخدم
+            userAnswers = new Array(questions.length).fill(null);
+            
+            // عرض السؤال الأول
+            showQuestion();
+            
+            // بدء المؤقت
+            startTimer();
+        }
+        
+        // بدء المؤقت
+        function startTimer() {
+            updateTimerDisplay();
+            
+            timer = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timer);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+        
+        // تحديث عرض المؤقت
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // عرض السؤال الحالي
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            
+            // تحديث شريط التقدم
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            document.getElementById('progress-percentage').textContent = `${Math.round(progress)}%`;
+            
+            // عرض الخيارات
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div>${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // تحديث أزرار التنقل
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-btn').style.display = currentQuestion === questions.length - 1 ? 'none' : 'flex';
+            document.getElementById('submit-btn').style.display = currentQuestion === questions.length - 1 ? 'block' : 'none';
+        }
+        
+        // اختيار إجابة
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            
+            // تحديث واجهة المستخدم
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                if (i === index) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+        
+        // الانتقال للسؤال التالي
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            }
+        }
+        
+        // العودة للسؤال السابق
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+        
+        // تسليم الاختبار
+        function submitQuiz() {
+            // التحقق من أن جميع الأسئلة تمت الإجابة عليها
+            if (userAnswers.includes(null)) {
+                Swal.fire({
+                    title: 'تنبيه',
+                    text: 'يجب الإجابة على جميع الأسئلة قبل تسليم الاختبار',
+                    icon: 'warning',
+                    confirmButtonText: 'موافق',
+                    confirmButtonColor: '#2e7d32'
+                });
+                return;
+            }
+            
+            // إيقاف المؤقت
+            clearInterval(timer);
+            
+            // حساب النتائج
+            let correctCount = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correctAnswer) {
+                    correctCount++;
+                }
+            });
+            
+            const incorrectCount = questions.length - correctCount;
+            const percentage = Math.round((correctCount / questions.length) * 100);
+            
+            // عرض صفحة النتائج
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('results-container').style.display = 'block';
+            
+            // عرض النتائج
+            const scoreElement = document.getElementById('score');
+            scoreElement.textContent = `${correctCount}/${questions.length}`;
+            scoreElement.className = percentage >= 60 ? 'score pass' : 'score fail';
+            
+            document.getElementById('score-message').textContent = 
+                percentage >= 60 ? 'تهانينا! لقد نجحت في الاختبار' : 'للأسف! لم تنجح في الاختبار، حاول مرة أخرى';
+            
+            document.getElementById('correct-count').textContent = correctCount;
+            document.getElementById('incorrect-count').textContent = incorrectCount;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            
+            // عرض مراجعة الإجابات
+            const reviewContainer = document.getElementById('review-items');
+            reviewContainer.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const isCorrect = userAnswers[index] === question.correctAnswer;
+                
+                const reviewItem = document.createElement('div');
+                reviewItem.className = 'review-item';
+                
+                let optionsHtml = '';
+                question.options.forEach((option, i) => {
+                    let optionClass = '';
+                    if (i === question.correctAnswer) {
+                        optionClass = 'correct-answer';
+                    } else if (i === userAnswers[index] && !isCorrect) {
+                        optionClass = 'user-answer';
+                    }
+                    
+                    optionsHtml += `
+                        <div class="review-option ${optionClass}">
+                            ${String.fromCharCode(65 + i)}. ${option}
+                        </div>
+                    `;
+                });
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">
+                        ${index + 1}. ${question.question}
+                    </div>
+                    <div class="review-options">
+                        ${optionsHtml}
+                    </div>
+                    <div class="review-explanation">
+                        <strong>الشرح:</strong> ${question.explanation}
+                    </div>
+                `;
+                
+                reviewContainer.appendChild(reviewItem);
+            });
+        }
+        
+        // إعادة الاختبار
+        function restartQuiz() {
+            // إعادة تعيين المتغيرات
+            currentQuestion = 0;
+            userAnswers = [];
+            timeRemaining = 300;
+            
+            // إخفاء صفحة النتائج وعرض معلومات الاختبار
+            document.getElementById('results-container').style.display = 'none';
+            document.querySelector('#quiz-page > .content-card').style.display = 'block';
+            document.getElementById('quiz-container').style.display = 'none';
+        }
+        
+        // التمرير إلى الأعلى
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // إظهار/إخفاء زر التمرير للأعلى
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollButton = document.getElementById('scroll-top');
+            
+            if (scrollTop > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+        
+        // تهيئة الصفحة
+        window.onload = function() {
+            init3DBackground();
+            initHomeFarmingChart();
+        };
+    </script>
+</body>
+</html>
